@@ -4,13 +4,13 @@
 
 Retest Ledger is an offline review tool for vulnerability assessment teams. It checks the evidence behind each proposed closure and helps a reviewer choose which records to investigate in a limited amount of time.
 
-[Download the project](https://github.com/changsheng-012/retest-ledger/archive/refs/heads/main.zip) · [Input format](docs/format.md) · [Planner and benchmarks](docs/engineering.md) · [Privacy](SECURITY.md)
+**[Open the live demo](https://changsheng-012.github.io/retest-ledger/)** · [Download the project](https://github.com/changsheng-012/retest-ledger/archive/refs/heads/main.zip) · [Input format](docs/format.md) · [Planner and benchmarks](docs/engineering.md) · [Privacy](SECURITY.md)
 
 ![Retest Ledger showing the 24 fictional campus findings and a 45-minute review plan](docs/overview.jpg)
 
 ## Try it in one minute
 
-Download the ZIP, extract it and open **`index.html`** in a browser. The fictional campus dataset loads immediately. No installation, account, API key or running server is required.
+Open the [live demo](https://changsheng-012.github.io/retest-ledger/) or extract the ZIP and open **`index.html`** in a browser. The fictional campus dataset loads immediately. No installation, account, API key or running server is required.
 
 1. Open **RL-101 · Session expiry**. A pass on 11 December was followed by a skipped check on 20 December. The case stays unverified.
 2. Drag **Review budget** from **45** to **55 minutes**. The plan grows from six gaps to all eight. The verdicts stay the same.
@@ -54,6 +54,8 @@ node cli.js examples/campus.json --gate --summary
 `--gate` returns exit code `2` if any case is open or lacks evidence. The sample intentionally triggers it. Invalid input returns `1`. A completed review otherwise returns `0`. Keep real inputs and reports private.
 
 ## Test and reproduce
+
+[![Automated tests](https://github.com/changsheng-012/retest-ledger/actions/workflows/test.yml/badge.svg)](https://github.com/changsheng-012/retest-ledger/actions/workflows/test.yml)
 
 ```sh
 npm test
