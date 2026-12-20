@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Review vulnerability retest evidence and plan follow-up work offline.">
+  <title>Retest Ledger · Closure review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2M12 17h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9l-6-6v6h6M9 13h6m-6 4h6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-verified" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+    <symbol id="i-gap" viewBox="0 0 24 24"><path d="M12 5v8m0 5h.01"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  </svg>
+  <header>
+    <div class="shell top">
+      <a href="#overview" class="brand">
+        <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true">
+          <path fill="#9bb6ff" d="m2 24 16-8 16 8-16 9z"/>
+          <path fill="#5579ff" stroke="white" stroke-width="1.5" d="m1 18 17-9 17 9-17 9z"/>
+          <path fill="#2346e7" stroke="white" stroke-width="1.5" d="m0 12 18-10 18 10-18 10z"/>
+          <path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4 2 8-5"/>
+        </svg>Retest Ledger
+      </a>
+      <nav aria-label="Workspace">
+        <a href="#overview" id="homeLink" aria-current="page">Overview</a>
+        <a href="#findings" id="findingLink">Findings</a>
+        <button data-panel="plan">Review plan</button>
+      </nav>
+      <button class="how link" data-panel="method"><svg class="ico"><use href="#i-ask"/></svg>How it works</button>
+    </div>
+  </header>
+  <main class="shell" id="overview">
+    <section class="headline" aria-label="Dataset">
+      <div>
+        <h1>Closure review</h1>
+        <div class="meta"><span id="dataset"></span><span class="dot">·</span><span id="date"></span><span class="label" id="source"></span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" data-panel="import"><svg class="ico"><use href="#i-up"/></svg>Import JSON</button>
+        <button class="btn primary" data-panel="export"><svg class="ico"><use href="#i-down"/></svg>Export report</button>
+      </div>
+    </section>
+    <section class="cards" aria-label="Review overview">
+      <article class="flow">
+        <div class="spread">
+          <h2>Evidence flow</h2>
+          <button data-panel="policy" class="rule" id="rule"></button>
+        </div>
+        <div id="chart"></div>
+        <div class="insight"><svg class="ico"><use href="#i-info"/></svg><span id="compare"></span></div>
+      </article>
+      <article class="budget">
+        <div class="spread">
+          <h2>Review budget</h2>
+          <output id="mins" for="slider"></output>
+        </div>
+        <input id="slider" type="range" min="0" max="90" value="45" step="1" aria-label="Review budget in minutes">
+        <div class="range-ends"><span>0 min</span><span id="max"></span></div>
+        <div id="preview" aria-live="polite"></div>
+        <button class="link planlink" data-panel="plan">View review plan <svg class="ico"><use href="#i-arrow"/></svg></button>
+      </article>
+    </section>
+    <section id="findings">
+      <div class="spread tablehead">
+        <h2>Findings <span id="total"></span></h2>
+        <div class="filters">
+          <div class="group" id="filters" role="group" aria-label="Filter by status"></div>
+          <label class="search"><svg class="ico"><use href="#i-search"/></svg><input id="query" type="search" placeholder="Search findings" aria-label="Search findings"></label>
+        </div>
+      </div>
+      <div class="sheet">
+        <table>
+          <thead><tr><th>Finding</th><th>Service</th><th>Weight</th><th>Status</th><th>Evidence</th><th aria-label="Details"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="spread pager">
+          <span id="matches" aria-live="polite"></span>
+          <div><button id="prev" class="btn">Previous</button><button id="next" class="btn">Next</button></div>
+        </div>
+      </div>
+    </section>
+    <footer><span><svg class="ico"><use href="#i-lock"/></svg>Processed on this device</span><button class="link" data-panel="method">Retest Ledger · v1.0</button></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="spread dialog-head">
+      <h2 id="modalTitle"></h2>
+      <button class="close" aria-label="Close dialog"><svg class="ico"><use href="#i-open"/></svg></button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+  <noscript>Enable JavaScript to run this local review.</noscript>
+  <script src="src/ledger.js"></script>
+  <script src="src/sample.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

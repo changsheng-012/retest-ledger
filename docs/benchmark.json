@@ -1,0 +1,19 @@
+{
+  "node": "v24.24.0",
+  "os": "linux",
+  "arch": "x64",
+  "findings": 100000,
+  "records": 200000,
+  "bundles": 16,
+  "links": 200000,
+  "bytes": 28908766,
+  "runMilliseconds": [
+    904,
+    660,
+    710,
+    589,
+    602
+  ],
+  "medianMilliseconds": 660,
+  "maxRssMiB": 387
+}

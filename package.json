@@ -1,0 +1,13 @@
+{
+  "name": "retest-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Review vulnerability retest evidence and plan follow-up work offline",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node scripts/sample.js --check && node --check src/app.js && node --test",
+    "demo": "node cli.js examples/campus.json --summary",
+    "benchmark": "node scripts/benchmark.js",
+    "build": "node scripts/portable.js"
+  }
+}
